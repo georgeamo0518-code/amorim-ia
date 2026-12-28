@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#101012">
+<title>Amorim IA</title>
+<script>
+  // Aplica o tema salvo antes de desenhar (sem piscar tela branca).
+  try {
+    var t = localStorage.getItem("amorim-ia-tema");
+    if (t === "claro" || t === "escuro") document.documentElement.dataset.tema = t;
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="styles.css?v=20261227b">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+    <symbol id="i-modelos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.2L21 10l-6.6 1.8L12 18l-2.4-6.2L3 10l6.6-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
+    <symbol id="i-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="i-grafico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-engrenagem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-sair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-clipe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-parar" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-regenerar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+    <symbol id="i-lapis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+    <symbol id="i-lixo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-olho" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-seta-baixo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-usuario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></symbol>
+    <symbol id="i-nota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></symbol>
+    <symbol id="i-pasta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-baixar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-subir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6M18 11c0 5-6 3-9 5"/></symbol>
+      <symbol id="i-gostei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12H4a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h3zm0 0l4.2-7.2c1.6 0 2.8 1.3 2.6 2.9L13.2 10H20a2 2 0 0 1 2 2.4l-1.2 7A2 2 0 0 1 18.8 21H7"/></symbol>
+    <symbol id="i-nao-gostei" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3zm0 0l-4.2 7.2c-1.6 0-2.8-1.3-2.6-2.9l.6-4.3H4a2 2 0 0 1-2-2.4l1.2-7A2 2 0 0 1 5.2 3H17"/></symbol>
+    <symbol id="i-compartilhar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-nova" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-expandir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></symbol>
+    <symbol id="i-recolher" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></symbol>
+    <symbol id="i-codigo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-ideia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></symbol>
+  </defs>
+</svg>
+
+<div id="login" hidden>
+  <form id="login-caixa">
+    <div class="logo-marca" aria-hidden="true"><svg><use href="#i-modelos"/></svg></div>
+    <div class="logo">Amorim <span>IA</span></div>
+    <p>Plataforma privada. Digita a senha pra entrar.</p>
+    <input id="login-senha" type="password" autocomplete="current-password" placeholder="Senha">
+    <button id="login-entrar" type="submit">Entrar</button>
+    <div id="login-erro" hidden></div>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <aside id="sidebar">
+    <div class="side-top">
+      <div class="logo"><span class="logo-marca mini" aria-hidden="true"><svg><use href="#i-modelos"/></svg></span>Amorim <span>IA</span></div>
+      <button id="btn-nova" title="Começar uma conversa nova"><svg><use href="#i-mais"/></svg>Nova conversa</button>
+    </div>
+    <div class="side-busca">
+      <svg><use href="#i-busca"/></svg>
+      <input id="busca-conversas" type="search" placeholder="Pesquisar conversas" aria-label="Pesquisar conversas">
+    </div>
+    <div class="side-rotulo"><svg><use href="#i-chat"/></svg>Recentes</div>
+    <nav id="lista-conversas"></nav>
+    <div class="side-acoes">
+      <button id="btn-modelos" title="Ver e trocar o modelo de IA"><svg><use href="#i-modelos"/></svg><span>Modelos de IA<small id="modelo-ativo-nome"></small></span></button>
+      <button id="btn-pc" title="Modo PC: clica pra alternar Windows / Kali / desligado. A IA pode pedir pra rodar comando na máquina (só roda se tu aprovar aqui no chat)"><svg><use href="#i-pc"/></svg><span id="btn-pc-texto">PC / Ferramentas</span></button>
+      <button id="btn-notas" title="Transferência rápida de texto entre celular e PC"><svg><use href="#i-zap"/></svg><span>Transferir</span></button>
+      <button id="btn-github" title="GitHub: a IA lê teus repositórios e só escreve com tua aprovação no chat"><svg><use href="#i-github"/></svg><span id="btn-github-texto">GitHub</span></button>
+      <button id="btn-atividades" title="Atividades: detalhes técnicos das ferramentas (GitHub, PC, navegador), fora do chat"><svg><use href="#i-grafico"/></svg><span>Atividades</span></button>
+      <button id="btn-consumo" title="Quanto de token cada modelo já usou hoje e quanto falta da cota"><svg><use href="#i-grafico"/></svg><span>Consumo</span></button>
+      <button id="btn-personalizacao" title="Instruções personalizadas pra IA"><svg><use href="#i-ajustes"/></svg><span>Personalização</span></button>
+      <button id="btn-config" title="Aparência, preferências e conta"><svg><use href="#i-engrenagem"/></svg><span>Configurações</span></button>
+      <button id="btn-sobre" title="Sobre a Amorim IA"><svg><use href="#i-info"/></svg><span>Sobre</span></button>
+      <button id="btn-sair" title="Sair (pede a senha de novo neste aparelho)"><svg><use href="#i-sair"/></svg><span>Sair</span></button>
+    </div>
+    <div class="side-foot">Modelos via Malibu, Quotum, MegaSeek, AetherComputee, Groq, NanoGPT, NodusRoute, Inferaft e Inferway · chaves só no servidor</div>
+  </aside>
+  <div id="overlay"></div>
+
+  <main id="main">
+    <header id="topo">
+      <button id="btn-menu" aria-label="Abrir menu"><svg><use href="#i-menu"/></svg></button>
+      <button id="modelo-btn" title="Trocar o modelo de IA" aria-haspopup="dialog">
+        <span id="modelo-btn-nome">Modelo</span>
+        <span id="modelo-btn-sub"></span>
+        <svg><use href="#i-seta-baixo"/></svg>
+      </button>
+      <!-- Seletor real (oculto): a fonte da verdade continua sendo ele -->
+      <select id="modelo" aria-label="Modelo" hidden>
+        <option value="glm-5.3-flash-uncensored">GLM 5.3 Flash (grátis 1M/dia)</option>
+        <option value="quotum:officina-deepseek-v4-1-flash-1214-uncensored">DeepSeek Sem Censura (Quotum 20M/dia)</option>
+        <option value="quotum:officina-gemma-4-31b-uncensored">Gemma Sem Censura (Quotum)</option>
+        <option value="megaseek:deepseek-v4.1-flash">DeepSeek MegaSeek (100M/dia)</option>
+        <option value="aether:glm-5.3-flash">GLM Aether (5M/dia)</option>
+        <option value="aether:deepseek-v4.1-flash">DeepSeek Aether (5M/dia)</option>
+        <option value="aether:mimo-2.6-flash">MiMo Aether (5M/dia)</option>
+        <option value="aether:claude-fable-5.2">Claude Fable Aether (20 pedidos/dia)</option>
+        <option value="aether:glm-5.4">GLM 5.4 Aether</option>
+        <option value="groq:qwen/qwen3.8-27b">👁️ Qwen Visão Groq (vê foto, grátis)</option>
+        <option value="nanogpt:deepseek/deepseek-v4.1-flash-1214-uncensored">DeepSeek Sem Censura NanoGPT (pago, vê foto)</option>
+        <option value="nodusroute:claude-sonnet-5-5">Claude Sonnet NodusRoute (teu saldo)</option>
+        <option value="nodusroute:claude-opus-5-5">Claude Opus NodusRoute (teu saldo)</option>
+        <option value="inferaft:kimi-k3.1-pro">Kimi K3.1 Pro Inferaft (pago, rápido)</option>
+        <option value="inferaft:glm-5.3-flash">GLM 5.3 Flash Inferaft (pago, rápido)</option>
+        <option value="inferaft:deepseek-v4.1-flash">DeepSeek V4.1 Flash Inferaft (pago, rápido)</option>
+        <option value="inferway:qwen/qwen4-35b-a3b-uncensored">Qwen4 35B Sem Censura Inferway (grátis/dia)</option>
+        <option value="inferway:inferway/qwen3.8-27b-uncensored">Qwen3.8 27B Sem Censura Inferway</option>
+        <option value="inferway:deepseek/deepseek-v4.1-uncensored">DeepSeek V4.1 Sem Censura Inferway (pago)</option>
+        <option value="inferway:z-ai/glm-5.3-uncensored">GLM-5.3 Sem Censura Inferway (pago)</option>
+      </select>
+      <span class="topo-espaco"></span>
+      <button id="btn-nova-topo" aria-label="Nova conversa" title="Nova conversa"><svg><use href="#i-nova"/></svg></button>
+      <button id="btn-config-topo" aria-label="Configurações" title="Configurações"><svg><use href="#i-engrenagem"/></svg></button>
+      <button id="btn-tema" aria-label="Alternar tema claro/escuro" title="Tema claro/escuro"></button>
+      <button id="btn-consumo-topo" aria-label="Consumo de tokens" title="Consumo de tokens por modelo"><svg><use href="#i-grafico"/></svg></button>
+    </header>
+
+    <div id="aviso" hidden>
+      ⚙️ <strong>Configuração pendente:</strong> a chave da Malibu ainda não foi colocada.
+      Na Vercel, em <em>Settings → Environment Variables</em>, adiciona
+      <code>MALIBU_API_KEY</code> com a tua chave (<code>mp_…</code>) e faz um novo deploy.
+      A chave fica só no servidor — nunca cola ela aqui na página nem no chat.
+    </div>
+
+    <section id="mensagens"></section>
+
+    <footer id="rodape">
+      <div id="anexos-pendentes" hidden></div>
+      <div id="anexo-erro" hidden></div>
+      <div id="caixa">
+        <button id="btn-anexar" aria-label="Anexar foto ou arquivo" title="Anexar foto, vídeo, PDF ou arquivo"><svg><use href="#i-clipe"/></svg></button>
+        <button id="btn-camera" aria-label="Tirar foto com a câmera" title="Abrir a câmera e tirar foto na hora"><svg><use href="#i-camera"/></svg></button>
+        <input id="camera" type="file" hidden accept="image/*" capture="environment">
+        <input id="arquivo" type="file" multiple hidden
+          accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v,application/pdf,application/zip,.zip,.txt,.md,.markdown,.csv,.tsv,.json,.log,.xml,.html,.htm,.css,.js,.mjs,.ts,.jsx,.tsx,.py,.java,.c,.h,.cpp,.cs,.php,.rb,.go,.rs,.kt,.swift,.sh,.yml,.yaml,.toml,.ini,.env,.sql,.docx">
+        <textarea id="entrada" rows="1" placeholder="Mensagem para a Amorim IA…"></textarea>
+        <button id="btn-parar" hidden aria-label="Parar geração" title="Parar a geração"><svg><use href="#i-parar"/></svg><span>Parar</span></button>
+        <button id="btn-enviar" aria-label="Enviar" title="Enviar"><svg><use href="#i-enviar"/></svg></button>
+      </div>
+      <div class="dica" id="dica-envio">Enter envia · Shift+Enter quebra linha · anexa foto, vídeo, PDF ou arquivo no clipe</div>
+    </footer>
+  </main>
+
+  <!-- Seletor de modelos -->
+  <section id="modelos" class="folha" hidden role="dialog" aria-label="Modelos de IA">
+    <div class="folha-caixa larga">
+      <header class="folha-topo">
+        <div>
+          <strong>Modelos de IA</strong>
+          <p class="folha-sub">Escolhe o modelo da conversa. Grátis tem cota diária; pago consome teu saldo no provedor.</p>
+        </div>
+        <button class="folha-fechar" id="modelos-fechar" aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div class="modelos-busca">
+        <svg><use href="#i-busca"/></svg>
+        <input id="modelos-busca-input" type="search" placeholder="Buscar modelo ou provedor…">
+      </div>
+      <div id="modelos-categorias" role="tablist"></div>
+      <div id="modelos-lista"></div>
+    </div>
+  </section>
+
+  <!-- Configurações -->
+  <section id="config" class="folha" hidden role="dialog" aria-label="Configurações">
+    <div class="folha-caixa">
+      <header class="folha-topo">
+        <div>
+          <strong>Configurações</strong>
+          <p class="folha-sub">Preferências ficam salvas neste aparelho.</p>
+        </div>
+        <button class="folha-fechar" id="config-fechar" aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div class="config-corpo">
+        <h3>Aparência</h3>
+        <div class="config-linha">
+          <div><strong>Tema</strong><p>Escuro elegante ou claro.</p></div>
+          <div class="segmento" id="config-tema">
+            <button data-tema-opcao="escuro"><svg><use href="#i-lua"/></svg>Escuro</button>
+            <button data-tema-opcao="claro"><svg><use href="#i-sol"/></svg>Claro</button>
+          </div>
+        </div>
+        <h3 id="config-personalizacao-titulo">Personalização</h3>
+        <div class="config-bloco">
+          <strong>Instruções personalizadas</strong>
+          <p>Texto que entra junto em toda conversa (tom, formato, o que evitar). Fica salvo só neste aparelho e vale pra todos os modelos.</p>
+          <textarea id="config-instrucoes" rows="4" maxlength="2000" placeholder="Ex.: responde curto, em português informal, sem repetir a pergunta…"></textarea>
+          <div class="config-bloco-acoes">
+            <span id="config-instrucoes-status"></span>
+            <button class="botao-suave" id="config-instrucoes-salvar">Salvar instruções</button>
+          </div>
+        </div>
+        <h3>Conversa</h3>
+        <div class="config-linha">
+          <div><strong>Enter envia a mensagem</strong><p>Desligado: Enter quebra linha e Ctrl+Enter envia.</p></div>
+          <button class="interruptor" id="config-enter" role="switch" aria-checked="true" title="Enter envia"><span></span></button>
+        </div>
+        <div class="config-linha">
+          <div><strong>Modelo ativo</strong><p id="config-modelo-atual"></p></div>
+          <button class="botao-suave" id="config-trocar-modelo">Trocar</button>
+        </div>
+        <div class="config-linha">
+          <div><strong>Histórico deste aparelho</strong><p id="config-historico-info"></p></div>
+          <button class="botao-perigo-suave" id="config-limpar-historico">Apagar tudo</button>
+        </div>
+        <h3>Modo autônomo</h3>
+        <div class="config-linha">
+          <div><strong>Limite de rodadas por tarefa</strong><p>Com GitHub/PC ligado, a IA executa, recebe o resultado e continua sozinha até terminar. Ao bater o limite, ela para com resumo e botão Continuar. Padrão: 12.</p></div>
+          <input class="config-numero" id="config-limite-rodadas" type="number" min="1" max="50" step="1" inputmode="numeric" aria-label="Limite de rodadas por tarefa">
+        </div>
+        <h3>Conta</h3>
+        <div class="config-linha">
+          <div><strong><svg class="icone-inline"><use href="#i-usuario"/></svg>Lucas</strong><p>Site privado com senha. Sessão de 30 dias neste aparelho. Chaves de API ficam só no servidor.</p></div>
+          <button class="botao-suave" id="config-sair">Sair</button>
+        </div>
+        <h3 id="config-sobre-titulo">Sobre a plataforma</h3>
+        <div class="config-linha">
+          <div><strong>Aprovações de modificação</strong><p id="config-aprovacoes-info"></p></div>
+          <button class="botao-suave" id="config-revogar-aprovacoes">Revogar</button>
+        </div>
+        <p class="config-sobre" id="config-sobre"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="notas" hidden>
+    <header id="notas-topo">
+      <strong><svg class="icone-inline"><use href="#i-zap"/></svg>Transferir</strong>
+      <span id="notas-status"></span>
+      <button id="notas-fechar"><svg><use href="#i-x"/></svg>Fechar</button>
+    </header>
+    <div id="notas-corpo">
+      <div id="rapida-caixa" class="cartao">
+        <h2><svg class="icone-inline"><use href="#i-zap"/></svg>Transferência rápida</h2>
+        <p class="notas-dica">Cola aqui num aparelho — aparece sozinho no outro, sem baixar nada. No PC também vale o arquivo <strong>Transferir.txt</strong> da Área de Trabalho (Bloco de Notas + Ctrl+S).</p>
+        <textarea id="rapida-texto" placeholder="Cola aqui o comando/texto…"></textarea>
+        <div id="rapida-acoes">
+          <button id="rapida-copiar"><svg><use href="#i-copiar"/></svg>Copiar</button>
+          <button id="rapida-limpar">Limpar</button>
+        </div>
+        <div id="rapida-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="github" hidden>
+    <header id="github-topo">
+      <strong><svg class="icone-inline"><use href="#i-github"/></svg>GitHub</strong>
+      <span id="github-status"></span>
+      <button id="github-fechar"><svg><use href="#i-x"/></svg>Fechar</button>
+    </header>
+    <div id="github-corpo">
+      <div class="cartao">
+        <h2>Modo GitHub no chat</h2>
+        <p class="notas-dica">Ligado, a IA pode <strong>ler</strong> teus repositórios, arquivos, issues e PRs pra responder com o código real. <strong>Escrever</strong> (commit, branch, abrir PR, comentar) só acontece com tua aprovação ✅ no chat, vendo repo, arquivo e resumo antes. Merge e apagar não existem nesta ponte. O token fica só no servidor.</p>
+        <div class="config-linha">
+          <div><strong>Modo GitHub</strong><p id="github-modo-info">Desligado</p></div>
+          <button class="interruptor" id="github-modo" role="switch" aria-checked="false" title="Modo GitHub"><span></span></button>
+        </div>
+      </div>
+      <div class="cartao">
+        <h2>Repositórios acessíveis</h2>
+        <p class="notas-dica" id="github-repos-info">Carregando…</p>
+        <div id="github-repos"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="consumo" hidden>
+    <header id="consumo-topo">
+      <strong><svg class="icone-inline"><use href="#i-grafico"/></svg>Consumo</strong>
+      <span id="consumo-status"></span>
+      <button id="consumo-fechar"><svg><use href="#i-x"/></svg>Fechar</button>
+    </header>
+    <div id="consumo-corpo">
+      <div id="consumo-resumo"></div>
+      <div id="consumo-grafico-caixa" class="cartao">
+        <h2>Últimos 7 dias</h2>
+        <p class="notas-dica">Tokens por dia (contagem deste aparelho). O dia vira às 21h de Fortaleza.</p>
+        <div id="consumo-grafico"></div>
+      </div>
+      <p class="consumo-aviso">Contagem feita <strong>neste aparelho</strong>: uso em outro aparelho ou direto no site do provedor não entra aqui. O saldo oficial é sempre o painel de cada provedor. Onde aparece <strong>~</strong>, o provedor não mandou o número exato e foi <strong>estimativa</strong> por tamanho do texto.</p>
+      <div id="consumo-lista"></div>
+      <button id="consumo-zerar"><svg><use href="#i-lixo"/></svg>Zerar contagem deste aparelho</button>
+    </div>
+  </section>
+  <!-- Atividades: camada interna, fechada por padrão -->
+  <section id="atividades" class="folha" hidden role="dialog" aria-label="Atividades">
+    <div class="folha-caixa larga">
+      <header class="folha-topo">
+        <div>
+          <strong>Atividades</strong>
+          <p class="folha-sub">Detalhes técnicos das ferramentas nesta conversa. O chat mostra só a conversa e o resultado.</p>
+        </div>
+        <button class="folha-fechar" id="atividades-fechar" aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+      </header>
+      <div id="atividades-lista"></div>
+    </div>
+  </section>
+
+</div>
+<script src="app.js?v=20261228a"></script>
+<script src="app2.js?v=20261228a"></script>
+</body>
+</html>
