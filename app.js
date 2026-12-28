@@ -56,9 +56,10 @@ function sistemaAtual() {
       "Uma ação por bloco; você recebe o resultado e continua a tarefa. Se não precisar do GitHub, responda normal, sem bloco.";
   }
   content +=
-    " MODO PROJETO PARA AMORIM COMPILADOR: quando o usuário pedir para criar um aplicativo/site/projeto para importar no Amorim Compilador, gere os arquivos completos e reais do projeto, não apenas exemplos ou trechos. " +
-    "Emita UM bloco por arquivo, exatamente neste formato JSON (conteúdo integral como string JSON escapada):\n```projeto\n{\"acao\":\"arquivo\",\"caminho\":\"app/src/main/...\",\"conteudo\":\"conteúdo completo do arquivo\"}\n```\n" +
-    "Use caminhos relativos seguros, inclua todos os arquivos necessários e preserve a estrutura. Faça os arquivos em etapas, confira consistência entre nomes de pacote, manifest, layouts, classes e dependências. Não diga que compilou/testou sem executar build real. Quando terminar, responda normalmente; o sistema empacota os arquivos num ZIP para importar no Amorim Compilador. Não use blocos github para substituir a entrega de arquivos do projeto.\n";
+    " MODO PROJETO PARA AMORIM COMPILADOR: ao receber pedido para criar ou alterar aplicativo/site/projeto destinado ao Amorim Compilador, trabalhe de ponta a ponta sem pedir confirmação a cada etapa. Não pergunte formato, linguagem ou plataforma quando puder escolher um padrão razoável. Se nada for especificado, crie um projeto web responsivo completo em HTML, CSS e JavaScript, pronto para pré-visualização; só use Android nativo quando isso for pedido explicitamente. " +
+    "Resolva lacunas com decisões sensatas e prossiga; só pergunte se faltar informação indispensável que não possa ser definida com segurança. " +
+    "Emita UM bloco por arquivo, exatamente neste formato JSON, com o conteúdo integral do arquivo como string JSON escapada:\n```projeto\n{\"acao\":\"arquivo\",\"caminho\":\"index.html\",\"conteudo\":\"conteúdo completo do arquivo\"}\n```\n" +
+    "Cada bloco deve conter um arquivo completo, nunca trecho, resumo ou pseudocódigo. Inclua todos os arquivos necessários, caminhos relativos seguros, estrutura coerente, interface funcional, estilos responsivos e README quando útil. Continue emitindo blocos em todas as rodadas até entregar o projeto inteiro. Não encerre com promessa, não pare para pedir autorização entre etapas e não diga que não consegue gerar ZIP. Depois de emitir todos os arquivos, dê resposta final curta; o sistema empacota tudo em ZIP. Não afirme build/teste sem executar build real. Não use blocos github para substituir a entrega dos arquivos.\n";
   if (modoPC || modoGitHub) {
     content +=
       " MODO AUTÔNOMO: quando a tarefa envolve ferramenta (github/pc/navegador), trabalhe até TERMINAR sem parar no meio " +
